@@ -10,11 +10,12 @@ OutFile "${APP}-Setup.exe"
 InstallDir "$PROGRAMFILES\${APP}"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
-BrandingText "${APP}  1.0.0"
-VIProductVersion "1.0.0.0"
+BrandingText "${APP}  1.0.1"
+VIProductVersion "1.0.1.0"
+VIAddVersionKey /LANG=2052 "ProductVersion" "1.0.1"
 VIAddVersionKey /LANG=2052 "ProductName" "${APP}"
 VIAddVersionKey /LANG=2052 "FileDescription" "${APP} 安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "1.0.0"
+VIAddVersionKey /LANG=2052 "FileVersion" "1.0.1"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "${APP}"
 
 !define MUI_ICON "src\App.ico"
@@ -66,7 +67,7 @@ Section "${APP}（必选）" Core
   WriteUninstaller "$INSTDIR\Uninstall-${APP}.exe"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${APP}.exe"
   WriteRegStr HKLM "${KEY}" "DisplayName" "${APP}"
-  WriteRegStr HKLM "${KEY}" "DisplayVersion" "1.0.0"
+  WriteRegStr HKLM "${KEY}" "DisplayVersion" "1.0.1"
   WriteRegStr HKLM "${KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${KEY}" "DisplayIcon" "$INSTDIR\${APP}.exe"
   WriteRegStr HKLM "${KEY}" "UninstallString" '"$INSTDIR\Uninstall-${APP}.exe"'

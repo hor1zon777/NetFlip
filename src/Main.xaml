@@ -20,12 +20,16 @@
                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
               <Grid>
                 <Border x:Name="Shade" CornerRadius="7"/>
+                <Border x:Name="FocusRing" CornerRadius="11" Margin="-4" BorderThickness="2" IsHitTestVisible="False"/>
                 <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Grid>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shade" Property="Background" Value="#10001845"/></Trigger>
               <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shade" Property="Background" Value="#24001845"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="FocusRing" Property="BorderBrush" Value="#3479EE"/>
+              </Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value="0.5"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -66,7 +70,8 @@
     </Style>
   </Window.Resources>
 
-  <StackPanel>
+  <Grid>
+  <StackPanel Name="MainPanel">
     <Grid Margin="24,21,24,18">
       <TextBlock Text="网络接口" VerticalAlignment="Center" FontSize="21" FontWeight="Bold"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -211,4 +216,43 @@
       </Grid>
     </Border>
   </StackPanel>
+
+  <Grid Name="DisableDialog" Visibility="Collapsed" Background="#660D1C32"
+        KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
+    <Grid Width="410" VerticalAlignment="Center">
+      <Border Background="White" CornerRadius="16">
+        <Border.Effect>
+          <DropShadowEffect BlurRadius="24" ShadowDepth="5" Opacity="0.22" Color="#0D1C32"/>
+        </Border.Effect>
+      </Border>
+      <StackPanel Margin="24">
+        <StackPanel Orientation="Horizontal">
+          <Border Width="36" Height="36" CornerRadius="18" Background="#FFE8EC" Margin="0,0,12,0">
+            <Path Data="M10,1 Q11,0 12,1 L21,17 Q22,19 20,19 H2 Q0,19 1,17 Z M11,7 V12 M11,15 V15.3"
+                  Stroke="#C32E43" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="确定禁用此接口吗？" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold"/>
+        </StackPanel>
+        <TextBlock Text="使用此接口的网络连接和远程会话将中断。" Margin="0,12,0,16"
+                   Foreground="#465A74" TextWrapping="Wrap"/>
+        <Border Background="#F5F7FB" CornerRadius="9" Padding="14,11">
+          <StackPanel>
+            <ScrollViewer MaxHeight="62" VerticalScrollBarVisibility="Auto" Focusable="False">
+              <TextBlock Name="DisableTarget" Text="{Binding Name}" TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold"/>
+            </ScrollViewer>
+            <TextBlock Text="{Binding Description}" Foreground="#607088" FontSize="12" Margin="0,4,0,0"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Description}"/>
+          </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+          <Button Name="CancelDisable" Content="取消" Width="88" Height="38" Margin="0,0,10,0"
+                  AutomationProperties.Name="取消禁用" BorderBrush="#AABBD2"/>
+          <Button Name="ConfirmDisable" Content="确认禁用" Width="108" Height="38" Foreground="White"
+                  FontWeight="SemiBold" Background="#CE3345" BorderThickness="0"/>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Grid>
+  </Grid>
 </Window>

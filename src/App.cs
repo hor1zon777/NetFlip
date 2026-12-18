@@ -15,7 +15,7 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("NetFlip")]
 [assembly: AssemblyProduct("NetFlip")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 namespace NetFlip
 {
@@ -27,6 +27,10 @@ namespace NetFlip
         readonly ListBox cards;
         readonly RadioButton wired, all;
         readonly Button change, refresh;
+        readonly StackPanel mainPanel;
+        readonly Grid disableDialog;
+        readonly Button cancelDisable;
+        TaskCompletionSource<bool> pendingDisable;
         readonly Border details;
         readonly TextBlock changeText, empty;
         List<Adapter> snapshot = new List<Adapter>();
@@ -55,7 +59,12 @@ namespace NetFlip
             all.Checked += delegate { Render(); };
             wired.Checked += delegate { Render(); };
             refresh.Click += async delegate { await RefreshAsync(true); };
-            change.Click += async delegate { await SwitchAsync(ConfirmDisable); };
+            mainPanel = (StackPanel)Window.FindName("MainPanel");
+            disableDialog = (Grid)Window.FindName("DisableDialog");
+            cancelDisable = (Button)Window.FindName("CancelDisable");
+            cancelDisable.Click += delegate { ResolveDisable(false); };
+            ((Button)Window.FindName("ConfirmDisable")).Click += delegate { ResolveDisable(true); };
+            change.Click += async delegate { await SwitchAsync(); };
             ((Button)Window.FindName("Connections")).Click += delegate {
                 try
                 {
@@ -64,12 +73,19 @@ namespace NetFlip
                 }
                 catch (Exception ex) { Error(ex.Message); }
             };
+            Window.PreviewKeyDown += (sender, e) => {
+                if (pendingDisable != null && e.Key == Key.Escape)
+                {
+                    e.Handled = true;
+                    ResolveDisable(false);
+                }
+            };
             Window.KeyDown += async (sender, e) => {
                 if (e.Key == Key.F5) { e.Handled = true; await RefreshAsync(true); }
             };
             timer.Tick += async delegate { await RefreshAsync(false); };
             Window.Loaded += async delegate { timer.Start(); await RefreshAsync(true); };
-            Window.Closed += delegate { timer.Stop(); };
+            Window.Closed += delegate { timer.Stop(); ResolveDisable(false); };
         }
 
         void Render()
@@ -137,24 +153,39 @@ namespace NetFlip
             finally { reading = false; refresh.IsEnabled = !working; }
         }
 
-        bool ConfirmDisable(Adapter target)
+        void ResolveDisable(bool confirmed)
         {
-            return MessageBox.Show(Window, "确定禁用“" + target.Name +
-                "”吗？\n\n使用该接口的网络和远程连接会中断。", "禁用网络接口",
-                MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+            if (pendingDisable != null) pendingDisable.TrySetResult(confirmed);
         }
 
-        internal async Task SwitchAsync(Func<Adapter, bool> confirm)
+        async Task<bool> ConfirmDisableAsync(Adapter target)
+        {
+            pendingDisable = new TaskCompletionSource<bool>();
+            disableDialog.DataContext = target;
+            disableDialog.Visibility = Visibility.Visible;
+            mainPanel.IsEnabled = false;
+            cancelDisable.Focus();
+            try { return await pendingDisable.Task; }
+            finally
+            {
+                pendingDisable = null;
+                disableDialog.Visibility = Visibility.Collapsed;
+                disableDialog.DataContext = null;
+                mainPanel.IsEnabled = true;
+            }
+        }
+
+        internal async Task SwitchAsync()
         {
             Adapter target = Selected;
             if (working || target == null || !target.CanChange) return;
             bool enable = target.Disabled;
             generation++; // Invalidate an automatic refresh started before the change.
             working = true;
-            UpdateAction();
             try
             {
-                if (!enable && !confirm(target)) return;
+                if (!enable && !await ConfirmDisableAsync(target)) return;
+                UpdateAction();
                 await Task.Run(() => devices.SetEnabled(target, enable));
                 for (int attempt = 0; attempt < 16; attempt++)
                 {
@@ -177,6 +208,7 @@ namespace NetFlip
             {
                 working = false;
                 UpdateAction();
+                if (Window.IsActive) change.Focus();
             }
             await RefreshAsync(false);
         }

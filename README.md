@@ -6,12 +6,12 @@ NetFlip 是一款适用于 Windows 10 / 11 的轻量级网络接口管理工具�
 
 ## 下载与运行
 
-从 [NetFlip v1.0.0](https://github.com/hor1zon777/NetFlip/releases/tag/v1.0.0) 选择一个版本下载即可。
+从 [NetFlip v1.0.1](https://github.com/hor1zon777/NetFlip/releases/tag/v1.0.1) 选择一个版本下载即可。
 
 | 直接下载 | 使用方式 |
 | --- | --- |
-| [便携版 · NetFlip.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.0/NetFlip.exe) | 双击运行，无需安装。可单独复制到其他电脑使用。 |
-| [安装版 · NetFlip-Setup.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.0/NetFlip-Setup.exe) | 按向导安装后从开始菜单启动，也可选择创建桌面快捷方式。 |
+| [便携版 · NetFlip.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.1/NetFlip.exe) | 双击运行，无需安装。可单独复制到其他电脑使用。 |
+| [安装版 · NetFlip-Setup.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.1/NetFlip-Setup.exe) | 按向导安装后从开始菜单启动，也可选择创建桌面快捷方式。 |
 
 运行需要 .NET Framework 4.8 和管理员权限。启动时，请在 Windows 用户账户控制窗口中确认授权。也可以[从源码构建](#从源码构建)。
 
@@ -19,7 +19,7 @@ NetFlip 是一款适用于 Windows 10 / 11 的轻量级网络接口管理工具�
 
 1. 在「以太网」列表中选择网卡。如果找不到目标，切换到「全部」查看 Windows 可见的其他网络适配器。
 2. 核对接口名称、设备描述和 MAC 地址。部分 VPN 和虚拟机网卡也会出现在「以太网」列表中。
-3. 点击「禁用接口」，再次核对弹窗中的名称，选择「是」。
+3. 点击「禁用接口」，在弹窗中核对网卡名称和设备描述。点击「确认禁用」继续，或点击「取消」、按 **Esc** 返回。
 4. 需要恢复时，选中同一张网卡，点击「启用接口」。
 
 列表每 4 秒自动刷新一次。按 **F5** 或点击「刷新」可立即更新。点击「打开网络连接」可在 Windows 控制面板中查看网卡。
