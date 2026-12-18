@@ -4,16 +4,16 @@ NetFlip 是一款适用于 Windows 10 / 11 的轻量级网络接口管理工具�
 
 > **远程操作前请确认连接使用的网卡。** 禁用该网卡会断开远程会话。关闭程序不会自动恢复接口状态。
 
-## 运行
+## 下载与运行
 
-需要 .NET Framework 4.8 和管理员权限。启动时，请在 Windows 用户账户控制窗口中确认授权。
+从 [NetFlip v1.0.0](https://github.com/hor1zon777/NetFlip/releases/tag/v1.0.0) 选择一个版本下载即可。
 
-| 运行方式 | 操作 |
+| 直接下载 | 使用方式 |
 | --- | --- |
-| 便携版 | 双击 `NetFlip.exe`，可单独复制到其他电脑运行。 |
-| 安装版 | 运行 `NetFlip-Setup.exe`，按向导安装。安装后可从开始菜单启动，也可选择创建桌面快捷方式。 |
+| [便携版 · NetFlip.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.0/NetFlip.exe) | 双击运行，无需安装。可单独复制到其他电脑使用。 |
+| [安装版 · NetFlip-Setup.exe](https://github.com/hor1zon777/NetFlip/releases/download/v1.0.0/NetFlip-Setup.exe) | 按向导安装后从开始菜单启动，也可选择创建桌面快捷方式。 |
 
-Git 仓库只包含源码和构建所需的文件。若手头只有源码，请先[从源码构建](#从源码构建)。
+运行需要 .NET Framework 4.8 和管理员权限。启动时，请在 Windows 用户账户控制窗口中确认授权。也可以[从源码构建](#从源码构建)。
 
 ## 切换网卡
 
