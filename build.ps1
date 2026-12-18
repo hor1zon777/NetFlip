@@ -11,14 +11,14 @@ try {
     $sources = @('src\Adapters.cs', 'src\App.cs')
     if ($Test) {
         New-Item -Path 'artifacts\tmp' -ItemType Directory -Force | Out-Null
-        & $compiler @options /target:exe /main:EthernetSwitch.Tests /out:artifacts\tmp\Tests.exe @sources tests\Tests.cs
+        & $compiler @options /target:exe /main:NetFlip.Tests /out:artifacts\tmp\Tests.exe @sources tests\Tests.cs
         if ($LASTEXITCODE) { throw 'Test build failed.' }
         & .\artifacts\tmp\Tests.exe
         if ($LASTEXITCODE) { throw 'Tests failed.' }
     } else {
-        & $compiler @options /target:winexe /win32manifest:src\app.manifest /win32icon:src\App.ico /out:以太网开关.exe @sources
+        & $compiler @options /target:winexe /win32manifest:src\app.manifest /win32icon:src\App.ico /out:NetFlip.exe @sources
         if ($LASTEXITCODE) { throw 'Build failed.' }
-        Get-Item .\以太网开关.exe
+        Get-Item .\NetFlip.exe
     }
 } finally {
     Pop-Location

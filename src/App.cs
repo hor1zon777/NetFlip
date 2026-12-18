@@ -13,10 +13,11 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-[assembly: AssemblyTitle("以太网开关")]
+[assembly: AssemblyTitle("NetFlip")]
+[assembly: AssemblyProduct("NetFlip")]
 [assembly: AssemblyVersion("1.0.0.0")]
 
-namespace EthernetSwitch
+namespace NetFlip
 {
     internal sealed class MainView
     {
@@ -191,7 +192,7 @@ namespace EthernetSwitch
                 var app = new Application();
                 app.Run(new MainView(new WindowsAdapters()).Window);
             }
-            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message, "以太网开关"); }
+            catch (Exception ex) { MessageBox.Show(ex.GetBaseException().Message, "NetFlip"); }
         }
     }
 }

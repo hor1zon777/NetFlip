@@ -5,7 +5,7 @@ using System.Management;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-namespace EthernetSwitch
+namespace NetFlip
 {
     internal sealed class Adapter
     {

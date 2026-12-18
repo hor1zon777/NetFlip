@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="以太网开关" Width="574" SizeToContent="Height" ResizeMode="CanMinimize"
+        Title="NetFlip" Width="574" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" Background="#F5F7FB" Foreground="#182639"
         FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Language="zh-CN"
         TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
